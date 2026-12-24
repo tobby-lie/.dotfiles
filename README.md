@@ -21,9 +21,27 @@ Mason LSP servers and treesitter parsers still install the first time you open n
 
 Machine-specific stuff like work env vars and tokens goes in `~/.zshrc.local`. `.zshrc` sources it when it exists, and it never gets committed.
 
-## Linux
+## Fedora
 
-`git clone` the repo into `~/.config` then run `install-<distro>.sh`
+```
+git clone https://github.com/tobby-lie/.dotfiles.git ~/.dotfiles
+~/.dotfiles/install-fedora.sh
+```
+
+It asks for your password when it installs packages. Re-running is fine, it skips anything that's already done.
+
+What the script does:
+- installs Sway and its tools, zsh, tmux, Neovim and kitty with `dnf` (kitty is skipped if its own installer already put it in `~/.local/kitty.app`)
+- symlinks the configs into place, moving whatever was there to `~/.dotfiles-backup/<timestamp>/`. Fedora's `~/.bashrc` stays, the aliases load from `~/.bashrc.d`
+- installs JetBrains Mono Nerd Font, oh-my-zsh, tpm and the tmux plugins, the nvim plugins pinned in `lazy-lock.json`, nvm with the latest Node LTS, and Aikido safe-chain
+- makes zsh the default shell and Caps Lock an Escape key
+- sets up `~/.claude` from the private `claude-config` repo. This needs `gh auth login` first, so on a fresh machine log in and run the script again
+
+Then log out and pick Sway from the gear icon on the login screen. The monitor order in `sway/config` is specific to my desk.
+
+## Ubuntu
+
+`git clone` the repo into `~/.dotfiles` then run `install-ubuntu.sh`
 
 # Usage
 
