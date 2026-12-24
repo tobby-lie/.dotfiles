@@ -185,5 +185,9 @@ output * bg ~/.config/wallpaper/wallpaper.jpg fill
 # Fedora's session integration (systemd and D-Bus environment, portals)
 include /etc/sway/config.d/*
 
+# Keyring that holds saved logins such as the gh token. GNOME starts it itself.
+# It has to start within 2 minutes of login to be unlocked with the login password.
+exec systemctl --user start oo7-daemon.service
+
 # start with a terminal on workspace 1
 exec $term
