@@ -5,6 +5,7 @@ Super + H J K L            focus left, down, up, right
 Super + Shift + H J K L    move the window
 Super + 1 to 0             go to a workspace
 Super + Shift + 1 to 0     send the window to a workspace
+Super + Ctrl + Shift + H L move the workspace to the other monitor
 Super + F                  fullscreen on or off
 Super + V                  next window opens below
 Super + Z                  next window opens beside
