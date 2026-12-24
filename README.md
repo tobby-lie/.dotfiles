@@ -1,122 +1,60 @@
 # .dotfiles
 
-## macOS
+My terminal and desktop setup for macOS and Fedora. Everything uses the Everforest dark theme.
 
-Fresh Mac, one command:
+| Folder or file | What it configures |
+| --- | --- |
+| `nvim` | Neovim |
+| `tmux` | tmux |
+| `kitty` | kitty (terminal) |
+| `.zshrc`, `.bashrc` | shell aliases and paths |
+| `sway`, `swaylock`, `fuzzel`, `i3status` | Fedora desktop: windows, lock screen, app launcher, status bar |
+| `wallpaper` | wallpapers |
+| `cf` | C++ template script for competitive programming (`cfinit <name>`) |
+| `i3` | old Ubuntu desktop, replaced by `sway` |
+
+## Install
+
+The macOS and Fedora scripts are safe to re-run. They symlink the configs, so an edit in this repo takes effect without copying. They move any file they replace to `~/.dotfiles-backup/<timestamp>/`.
+
+Both also install oh-my-zsh, the tmux and Neovim plugins, Node (through nvm), Aikido safe-chain (malware checks for npm and pip) and JetBrains Mono Nerd Font.
+
+### macOS
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tobby-lie/.dotfiles/main/install-macos.sh)"
 ```
 
-It installs Homebrew, clones this repo into `~/.config/.dotfiles` and sets everything up from there. It asks for your password once because Homebrew needs sudo. If you already have a clone, run `./install-macos.sh` from it instead. Re-running is fine, it skips anything that's already done.
+This installs Homebrew and everything in `Brewfile`, and clones the repo to `~/.config/.dotfiles`. From an existing clone, run `./install-macos.sh` instead.
 
-What the script does:
-- checks the C compiler can actually build something, and installs the Command Line Tools update if that's what's broken (nvim's treesitter parsers need it)
-- installs everything in `Brewfile`, including OpenCode and the JetBrains Mono Nerd Font kitty uses. OpenCode's config lives in the private `claude-config` repo, next to Claude Code's
-- symlinks `.zshrc`, `nvim`, `tmux/tmux.conf`, `kitty` and `cf` into place, moving whatever was there to `~/.dotfiles-backup/<timestamp>/`
-- installs oh-my-zsh, tpm and the tmux plugins, the nvim plugins pinned in `lazy-lock.json`, nvm with the latest Node LTS as the default, and Aikido safe-chain
-- copies the `.ttf`/`.otf` fonts from `.fonts` into `~/Library/Fonts`
-
-Mason LSP servers and treesitter parsers still install the first time you open nvim.
-
-Machine-specific stuff like work env vars and tokens goes in `~/.zshrc.local`. `.zshrc` sources it when it exists, and it never gets committed.
-
-## Fedora
+### Fedora
 
 ```
 git clone https://github.com/tobby-lie/.dotfiles.git ~/.dotfiles
 ~/.dotfiles/install-fedora.sh
 ```
 
-It asks for your password when it installs packages. Re-running is fine, it skips anything that's already done.
+1. Run `gh auth login`, then run the script again. The second run sets up `~/.claude` from the private `claude-config` repo.
+2. Log out and pick Sway from the gear icon on the login screen.
+3. If the monitors are in the wrong order, edit the `output` lines in `sway/config`.
 
-What the script does:
-- installs Sway and its tools, zsh, tmux, Neovim and kitty with `dnf` (kitty is skipped if its own installer already put it in `~/.local/kitty.app`)
-- symlinks the configs into place, moving whatever was there to `~/.dotfiles-backup/<timestamp>/`. Fedora's `~/.bashrc` stays, the aliases load from `~/.bashrc.d`
-- installs JetBrains Mono Nerd Font, oh-my-zsh, tpm and the tmux plugins, the nvim plugins pinned in `lazy-lock.json`, nvm with the latest Node LTS, and Aikido safe-chain
-- makes zsh the default shell and Caps Lock an Escape key
-- sets up `~/.claude` from the private `claude-config` repo. This needs `gh auth login` first, so on a fresh machine log in and run the script again
+### Ubuntu
 
-Then log out and pick Sway from the gear icon on the login screen. The monitor order in `sway/config` is specific to my desk.
+`install-ubuntu.sh` sets up the old i3 desktop, and I no longer maintain it. It overwrites `~/.bashrc` and folders in `~/.config` without a backup.
 
-## Ubuntu
+## Keys
 
-`git clone` the repo into `~/.dotfiles` then run `install-ubuntu.sh`
+| Tool | Start here |
+| --- | --- |
+| Sway | `Super+/` shows the main keys. The list lives in `sway/keys.txt`. |
+| tmux | The prefix is `Ctrl+A`. Then `\|` or `-` splits, `g` opens lazygit and `f` finds a window. |
+| tmux and Neovim | `Ctrl+H/J/K/L` moves between panes and splits. |
+| Neovim | The leader is `Space`. Then `pf` finds files, `pg` searches text and `pv` opens the file browser. |
 
-# Usage
+On Fedora, Caps Lock is Escape. In Sway, left Ctrl and left Alt are also swapped, so Ctrl sits by the spacebar.
 
-## Neovim
-Install `neovim` from source: https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-source
+## Notes
 
-Clone this repo into your `~/.config` directory, when you open up `nvim`, `lazy.nvim` will automatically load the plugins. 
-
-NOTE: `ripgrep` must be installed for this config to work.
-
-## Bash
-In addition, run the `bash_init.sh` script to symlink the `.bashrc` file into the proper path and `source` it.
-
-## Terminal emulator
-TODO: WIP -> configure kitty
-[kitty](https://sw.kovidgoyal.net/kitty/)
-
-There is a minimal `/kitty/kitty.conf` and you can run `kitty -c /kitty/kitty.conf` to activate it
-
-## Tmux
-This config uses the [Tmux Plugin Manager](https://github.com/tmux-plugins/tpm) for tmux plugins. You'll need to 
-```
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-```
-then run (while inside of a `tmux` server)
-```
-tmux source ~/.config/tmux/tmux.conf
-```
-then run (while inside of a `tmux` server)
-`prefix` + `I`
-
-## Npm
-`Node.js` is required for some lsp things (`apt-get install npm`)
-
-Note: Sometimes your node may become stale, go here to get the most up to date version -- https://nodejs.org/en/download/package-manager
-    this is pertinent so that the lsp works as intended.
-
-## gcc
-`gcc` is required for some lsp things (`apt-get install gcc`)
-
-## i3
-To get started with `i3`, I just use a machine running `ubuntu-server` and run the following commands to get into `i3`
-```
-sudo apt install i3
-```
-```
-sudo apt install xinit
-```
-```
-startx
-```
-
-* Helpful `i3` series: https://www.youtube.com/playlist?list=PL5ze0DjYv5DbCv9vNEzFmP6sU7ZmkGzcf
-
-## feh
-I use `feh` (`sudo apt install feh`) to load my wall paper in my `i3` config
-
-## fonts
-The `.fonts` folder must be copied into the system's `~/.fonts` folder
-
-## playerctl
-`playerctl` is required for `i3` config (`sudo apt install playerctl`)
-
-## xrander
-Perhaps `xrander` config in `i3` could be useful?
-
-## i3blocks
-TODO: WIP -> set up i3blocks
-`i3blocks` is used to customize the `i3` status block (`sudo apt install i3blocks`)
-
-## timedatectl
-To fix the timezone of a VM you can run
-`$ sudo timedatectl set-timezone <timezone>`
-`$ timedatectl`
-
-## Rust
-You may have to run `rustup component add rust-analyzer` after `rustaceanvim` is set up
-to resolve conflicting lsp errors.
+- Work settings and tokens go in `~/.zshrc.local`. `.zshrc` loads it, and it stays out of this repo.
+- Neovim installs its language servers the first time it opens.
+- If Rust shows conflicting language server errors, run `rustup component add rust-analyzer`.
