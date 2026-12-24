@@ -9,6 +9,9 @@
 general {
         colors = true
         interval = 5
+        color_good = "#a7c080"
+        color_degraded = "#dbbc7f"
+        color_bad = "#e67e80"
 }
 
 order += "disk /"
@@ -18,17 +21,18 @@ order += "tztime local"
 
 battery all {
         format = "%status %percentage %remaining"
+        format_down = ""
 }
 
 tztime local {
-        format = "%Y-%m-%d %H:%M:%S"
+        format = "%a %b %d  %H:%M"
 }
 
 load {
-        format = "%1min"
+        format = "load %1min"
 }
 
 disk "/" {
-        format = "%avail"
+        format = "disk %avail"
 }
 

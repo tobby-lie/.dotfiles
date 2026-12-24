@@ -27,7 +27,7 @@ bindsym $mod+Shift+q kill
 bindsym $mod+d exec fuzzel
 
 # lock the screen
-bindsym $mod+Ctrl+l exec swaylock -f -i ~/.config/wallpaper/wallpaper.png -c 000000
+bindsym $mod+Ctrl+l exec swaylock -f
 
 # change focus -- vim flavor
 bindsym $mod+h focus left
@@ -148,43 +148,50 @@ bindsym XF86AudioNext exec playerctl next
 bindsym XF86AudioPrev exec playerctl previous
 
 
-set $bg-color 	         #000000
-set $focused-ws-color    #8E8E8E
-set $inactive-bg-color   #000000
-set $text-color          #000000
-set $inactive-text-color #737373
-set $urgent-bg-color     #C30000
+# Everforest dark hard, same colors as kitty, tmux and nvim
+set $bg     #272e33
+set $bg2    #414b50
+set $fg     #d3c6aa
+set $grey   #859289
+set $green  #a7c080
+set $red    #e67e80
+set $yellow #dbbc7f
 
-# window colors
-#                       border              background         text                 indicator
-client.focused          $focused-ws-color   $focused-ws-color  $text-color          #00ff00
-client.unfocused        $inactive-bg-color $inactive-bg-color $inactive-text-color #00ff00
-client.focused_inactive $inactive-bg-color $inactive-bg-color $inactive-text-color #00ff00
-client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color          #00ff00
+gaps inner 10
+gaps outer 2
 
-# Start i3bar to display a workspace bar (plus the system information i3status
-# finds out, if available)
+#                       border  background text  indicator child_border
+client.focused          $green  $green     $bg   $yellow   $green
+client.focused_inactive $bg2    $bg2       $fg   $bg2      $bg2
+client.unfocused        $bg2    $bg        $grey $bg2      $bg2
+client.urgent           $red    $red       $bg   $red      $red
+
 bar {
     status_command i3status
     position top
+    font pango:JetBrainsMono Nerd Font 11
+    status_padding 6
+    status_edge_padding 14
+    separator_symbol "  "
     colors {
-		background $bg-color
-	   	separator #757577
-		#                  border             background         text
-		focused_workspace  $focused-ws-color  $focused-ws-color  $text-color
-		inactive_workspace $inactive-bg-color $inactive-bg-color $inactive-text-color
-		urgent_workspace   $urgent-bg-color   $urgent-bg-color   $text-color
-	}
+        background $bg
+        statusline $fg
+        separator  $grey
+        #                  border background text
+        focused_workspace  $green $green     $bg
+        active_workspace   $bg2   $bg2       $fg
+        inactive_workspace $bg    $bg        $grey
+        urgent_workspace   $red   $red       $bg
+        binding_mode       $yellow $yellow   $bg
+    }
 }
-
-hide_edge_borders both
 
 # monitors, left to right (27 inch 4K, so 2560 wide at 1.5 scale)
 output DP-2 scale 1.5 pos 0 0
 output DP-3 scale 1.5 pos 2560 0
 
 # wallpaper
-output * bg ~/.config/wallpaper/wallpaper.jpg fill
+output * bg ~/.config/wallpaper/everforest.png fill
 
 # Fedora's session integration (systemd and D-Bus environment, portals)
 include /etc/sway/config.d/*

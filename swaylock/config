@@ -1,0 +1,21 @@
+image=~/.config/wallpaper/everforest.png
+color=272e33
+font=JetBrainsMono Nerd Font
+indicator-radius=90
+indicator-thickness=8
+inside-color=272e33cc
+ring-color=4f5b58
+line-uses-inside
+key-hl-color=a7c080
+bs-hl-color=e67e80
+text-color=d3c6aa
+separator-color=00000000
+inside-ver-color=272e33cc
+ring-ver-color=7fbbb3
+text-ver-color=d3c6aa
+inside-wrong-color=272e33cc
+ring-wrong-color=e67e80
+text-wrong-color=e67e80
+inside-clear-color=272e33cc
+ring-clear-color=dbbc7f
+text-clear-color=d3c6aa
