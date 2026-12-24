@@ -179,6 +179,10 @@ bar {
 
 hide_edge_borders both
 
+# monitors, left to right (27 inch 4K, so 2560 wide at 1.5 scale)
+output DP-2 scale 1.5 pos 0 0
+output DP-3 scale 1.5 pos 2560 0
+
 # wallpaper
 output * bg ~/.config/wallpaper/wallpaper.jpg fill
 
