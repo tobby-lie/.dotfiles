@@ -26,6 +26,9 @@ bindsym $mod+Shift+q kill
 # app launcher
 bindsym $mod+d exec fuzzel
 
+# show the key list (edit keys.txt when a binding changes)
+bindsym $mod+slash exec fuzzel --dmenu --prompt "keys " --width 64 --lines 20 < ~/.config/sway/keys.txt
+
 # lock the screen
 bindsym $mod+Ctrl+l exec swaylock -f
 

@@ -1,0 +1,20 @@
+Super + D                  open an app
+Super + Enter              open a terminal
+Super + Shift + Q          close the window
+Super + H J K L            focus left, down, up, right
+Super + Shift + H J K L    move the window
+Super + 1 to 0             go to a workspace
+Super + Shift + 1 to 0     send the window to a workspace
+Super + F                  fullscreen on or off
+Super + V                  next window opens below
+Super + Z                  next window opens beside
+Super + W                  show windows as tabs
+Super + S                  show windows as a stack
+Super + E                  back to tiles
+Super + R                  resize with H J K L, Escape to stop
+Super + Shift + Space      float the window or tile it again
+Super + drag               move a floating window
+Super + Ctrl + L           lock the screen
+Super + Shift + C          reload the Sway config
+Super + Shift + E          log out
+Super + /                  show this list
