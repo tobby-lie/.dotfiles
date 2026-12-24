@@ -176,7 +176,7 @@ bar {
     font pango:JetBrainsMono Nerd Font 11
     status_padding 6
     status_edge_padding 14
-    separator_symbol "  "
+    separator_symbol "   "
     colors {
         background $bg
         statusline $fg

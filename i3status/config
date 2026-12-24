@@ -1,12 +1,10 @@
-# i3status configuration file.
-# see "man i3status" for documentation.
-
-# It is important that this file is edited as UTF-8.
-# The following line should contain a sharp s:
-# ß
-# If the above line is not correctly displayed, fix your editor first!
+# i3status configuration file, see "man i3status".
+# Icons come from JetBrainsMono Nerd Font, colors from Everforest.
+# This file must stay UTF-8: ß
 
 general {
+        output_format = "i3bar"
+        markup = "pango"
         colors = true
         interval = 5
         color_good = "#a7c080"
@@ -14,25 +12,48 @@ general {
         color_bad = "#e67e80"
 }
 
+order += "cpu_usage"
+order += "memory"
 order += "disk /"
+order += "volume master"
 order += "battery all"
-order += "load"
-order += "tztime local"
+order += "tztime date"
+order += "tztime clock"
 
-battery all {
-        format = "%status %percentage %remaining"
-        format_down = ""
+cpu_usage {
+        format = "<span foreground='#a7c080'>󰘚</span> %usage"
+        max_threshold = 90
+        degraded_threshold = 70
 }
 
-tztime local {
-        format = "%a %b %d  %H:%M"
-}
-
-load {
-        format = "load %1min"
+memory {
+        format = "<span foreground='#7fbbb3'>󰍛</span> %used"
+        threshold_degraded = "10%"
+        threshold_critical = "5%"
 }
 
 disk "/" {
-        format = "disk %avail"
+        format = "<span foreground='#d699b6'>󰋊</span> %avail free"
+        low_threshold = 10
+        threshold_type = "percentage_avail"
 }
 
+volume master {
+        format = "<span foreground='#83c092'>󰕾</span> %volume"
+        format_muted = "<span foreground='#859289'>󰝟</span> muted"
+        device = "pulse"
+}
+
+battery all {
+        format = "<span foreground='#a7c080'>󰁹</span> %percentage %remaining"
+        format_down = ""
+        integer_battery_capacity = true
+}
+
+tztime date {
+        format = "<span foreground='#dbbc7f'>󰃭</span> %a %b %d"
+}
+
+tztime clock {
+        format = "<span foreground='#dbbc7f'>󰥔</span> %H:%M"
+}
